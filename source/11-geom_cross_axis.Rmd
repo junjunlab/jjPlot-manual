@@ -1,0 +1,17 @@
+# geom_cross_axis
+
+## Place axes at a reference point
+
+The default axes meet at the panel midpoint. Set `xline.pos` for the vertical line and `yline.pos` for the horizontal line. Tick labels come from the plot scales.
+
+```{r cross-axis, fig.height=4.4}
+d <- transform(mtcars, fuel = mpg - mean(mpg), mass = wt - mean(wt))
+ggplot(d, aes(mass, fuel)) +
+  geom_point(colour = "#118677", size = 2.8) +
+  geom_cross_axis(xline.pos = 0, yline.pos = 0, draw.minor.bk = TRUE,
+                  colour = "#102541", linewidth = 0.4, label.size = 3) +
+  labs(title = "Weight and fuel economy relative to the sample mean") +
+  theme_void()
+```
+
+Here the upper-left quadrant contains lighter cars with above-average fuel economy. Use `bk.len` and `label.shift` to adjust tick length and spacing.

@@ -1,0 +1,13 @@
+bookdown::gitbook:
+  css: style.css
+  split_by: chapter
+  config:
+    toc:
+      collapse: section
+      before: |
+        <li class="brand"><a href="./"><img src="jjplot-logo.svg" alt="" />jjPlot <small>0.0.4</small></a></li>
+      after: |
+        <li><a href="https://github.com/junjunlab/jjPlot">Package on GitHub</a></li>
+    edit: https://github.com/junjunlab/jjPlot-manual/edit/main/source/%s
+    sharing: null
+    download: null

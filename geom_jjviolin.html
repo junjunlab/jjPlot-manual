@@ -1,29 +1,28 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en" xml:lang="en">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 4 geom_jjviolin | The documentation of jjPlot package</title>
-  <meta name="description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
-  <meta name="generator" content="bookdown 0.28 and GitBook 2.6.7" />
+  <title>4 geom_jjviolin | jjPlot manual</title>
+  <meta name="description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 4 geom_jjviolin | The documentation of jjPlot package" />
+  <meta property="og:title" content="4 geom_jjviolin | jjPlot manual" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
-  <meta name="github-repo" content="rstudio/bookdown-demo" />
+  <meta property="og:description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
+  <meta name="github-repo" content="junjunlab/jjPlot-manual" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 4 geom_jjviolin | The documentation of jjPlot package" />
+  <meta name="twitter:title" content="4 geom_jjviolin | jjPlot manual" />
   
-  <meta name="twitter:description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
+  <meta name="twitter:description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
   
 
 <meta name="author" content="Junjun Lao" />
 
 
-<meta name="date" content="2022-08-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -55,6 +54,7 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -92,7 +92,7 @@ code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
 code span.at { color: #7d9029; } /* Attribute */
 code span.bn { color: #40a070; } /* BaseN */
-code span.bu { } /* BuiltIn */
+code span.bu { color: #008000; } /* BuiltIn */
 code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
 code span.ch { color: #4070a0; } /* Char */
 code span.cn { color: #880000; } /* Constant */
@@ -105,7 +105,7 @@ code span.er { color: #ff0000; font-weight: bold; } /* Error */
 code span.ex { } /* Extension */
 code span.fl { color: #40a070; } /* Float */
 code span.fu { color: #06287e; } /* Function */
-code span.im { } /* Import */
+code span.im { color: #008000; font-weight: bold; } /* Import */
 code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
 code span.kw { color: #007020; font-weight: bold; } /* Keyword */
 code span.op { color: #666666; } /* Operator */
@@ -119,6 +119,10 @@ code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
 
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
 </head>
@@ -133,67 +137,89 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">jjPlot manual documentation</a></li>
+<li class="brand"><a href="./"><img src="jjplot-logo.svg" alt="" />jjPlot <small>0.0.4</small></a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> About Lao Junjun</a></li>
-<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> Introduction</a>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Choose a layer</a></li>
+<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> Getting started</a>
 <ul>
 <li class="chapter" data-level="2.1" data-path="intro.html"><a href="intro.html#installation"><i class="fa fa-check"></i><b>2.1</b> Installation</a></li>
-<li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#example"><i class="fa fa-check"></i><b>2.2</b> Example</a></li>
+<li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#example"><i class="fa fa-check"></i><b>2.2</b> Combine layers</a></li>
+<li class="chapter" data-level="2.3" data-path="intro.html"><a href="intro.html#moving-from-0.0.3"><i class="fa fa-check"></i><b>2.3</b> Moving from 0.0.3</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html"><i class="fa fa-check"></i><b>3</b> geom_jjboxplot</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#basic-plot"><i class="fa fa-check"></i><b>3.1</b> basic plot</a></li>
-<li class="chapter" data-level="3.2" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#split-boxplot"><i class="fa fa-check"></i><b>3.2</b> split boxplot</a></li>
-<li class="chapter" data-level="3.3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mached-legend"><i class="fa fa-check"></i><b>3.3</b> mached legend</a></li>
-<li class="chapter" data-level="3.4" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mapping-with-type"><i class="fa fa-check"></i><b>3.4</b> mapping with type</a></li>
+<li class="chapter" data-level="3.1" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#basic-plot"><i class="fa fa-check"></i><b>3.1</b> Reading the whiskers</a></li>
+<li class="chapter" data-level="3.2" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#split-boxplot"><i class="fa fa-check"></i><b>3.2</b> Split one distribution</a></li>
+<li class="chapter" data-level="3.3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mached-legend"><i class="fa fa-check"></i><b>3.3</b> Match the legend</a></li>
+<li class="chapter" data-level="3.4" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mapping-with-type"><i class="fa fa-check"></i><b>3.4</b> Compare two groups</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html"><i class="fa fa-check"></i><b>4</b> geom_jjviolin</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#basic-plot-1"><i class="fa fa-check"></i><b>4.1</b> basic plot</a></li>
-<li class="chapter" data-level="4.2" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#split-violin"><i class="fa fa-check"></i><b>4.2</b> split violin</a></li>
-<li class="chapter" data-level="4.3" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#multiple-groups"><i class="fa fa-check"></i><b>4.3</b> multiple groups</a></li>
-<li class="chapter" data-level="4.4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mached-legend-1"><i class="fa fa-check"></i><b>4.4</b> mached legend</a></li>
-<li class="chapter" data-level="4.5" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mapping-with-type-1"><i class="fa fa-check"></i><b>4.5</b> mapping with type</a></li>
+<li class="chapter" data-level="4.1" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#basic-plot-1"><i class="fa fa-check"></i><b>4.1</b> Estimate a density</a></li>
+<li class="chapter" data-level="4.2" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#split-violin"><i class="fa fa-check"></i><b>4.2</b> Split a violin</a></li>
+<li class="chapter" data-level="4.3" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#multiple-groups"><i class="fa fa-check"></i><b>4.3</b> Multiple groups</a></li>
+<li class="chapter" data-level="4.4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mached-legend-1"><i class="fa fa-check"></i><b>4.4</b> Match the legend</a></li>
+<li class="chapter" data-level="4.5" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mapping-with-type-1"><i class="fa fa-check"></i><b>4.5</b> Different data on each side</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="geom_jjpie.html"><a href="geom_jjpie.html"><i class="fa fa-check"></i><b>5</b> geom_jjpie</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="geom_jjpie.html"><a href="geom_jjpie.html#basic-usage"><i class="fa fa-check"></i><b>5.1</b> basic usage</a></li>
-<li class="chapter" data-level="5.2" data-path="geom_jjpie.html"><a href="geom_jjpie.html#asymmetric-matrix"><i class="fa fa-check"></i><b>5.2</b> asymmetric matrix</a></li>
-<li class="chapter" data-level="5.3" data-path="geom_jjpie.html"><a href="geom_jjpie.html#example-1"><i class="fa fa-check"></i><b>5.3</b> example</a></li>
-<li class="chapter" data-level="5.4" data-path="geom_jjpie.html"><a href="geom_jjpie.html#limitations"><i class="fa fa-check"></i><b>5.4</b> limitations</a></li>
+<li class="chapter" data-level="5.1" data-path="geom_jjpie.html"><a href="geom_jjpie.html#basic-usage"><i class="fa fa-check"></i><b>5.1</b> Encode a proportion</a></li>
+<li class="chapter" data-level="5.2" data-path="geom_jjpie.html"><a href="geom_jjpie.html#asymmetric-matrix"><i class="fa fa-check"></i><b>5.2</b> Rectangular matrices</a></li>
+<li class="chapter" data-level="5.3" data-path="geom_jjpie.html"><a href="geom_jjpie.html#example-1"><i class="fa fa-check"></i><b>5.3</b> Expression example</a></li>
+<li class="chapter" data-level="5.4" data-path="geom_jjpie.html"><a href="geom_jjpie.html#limitations"><i class="fa fa-check"></i><b>5.4</b> Choosing the scale</a></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html"><i class="fa fa-check"></i><b>6</b> geom_jjpie2</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#prepare-data"><i class="fa fa-check"></i><b>6.1</b> prepare data</a></li>
-<li class="chapter" data-level="6.2" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#examples"><i class="fa fa-check"></i><b>6.2</b> examples</a></li>
+<li class="chapter" data-level="6.1" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#prepare-data"><i class="fa fa-check"></i><b>6.1</b> Select the marker size</a></li>
+<li class="chapter" data-level="6.2" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#examples"><i class="fa fa-check"></i><b>6.2</b> Compare two quantities</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html"><i class="fa fa-check"></i><b>7</b> geom_jjtriangle</a>
 <ul>
-<li class="chapter" data-level="7.1" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#right-triangle"><i class="fa fa-check"></i><b>7.1</b> right triangle</a></li>
-<li class="chapter" data-level="7.2" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#isosceles-triangle"><i class="fa fa-check"></i><b>7.2</b> isosceles triangle</a></li>
-<li class="chapter" data-level="7.3" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#rect-graph"><i class="fa fa-check"></i><b>7.3</b> rect graph</a></li>
-<li class="chapter" data-level="7.4" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#examples-1"><i class="fa fa-check"></i><b>7.4</b> examples</a></li>
+<li class="chapter" data-level="7.1" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#right-triangle"><i class="fa fa-check"></i><b>7.1</b> Split a cell diagonally</a></li>
+<li class="chapter" data-level="7.2" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#isosceles-triangle"><i class="fa fa-check"></i><b>7.2</b> Centered triangles</a></li>
+<li class="chapter" data-level="7.3" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#rect-graph"><i class="fa fa-check"></i><b>7.3</b> Horizontal halves</a></li>
+<li class="chapter" data-level="7.4" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#examples-1"><i class="fa fa-check"></i><b>7.4</b> Four directions</a></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html"><i class="fa fa-check"></i><b>8</b> geom_jjviomap</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#load-test-data"><i class="fa fa-check"></i><b>8.1</b> load test data</a></li>
-<li class="chapter" data-level="8.2" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#examples-2"><i class="fa fa-check"></i><b>8.2</b> examples</a></li>
-<li class="chapter" data-level="8.3" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#end"><i class="fa fa-check"></i><b>8.3</b> end</a></li>
+<li class="chapter" data-level="8.1" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#load-test-data"><i class="fa fa-check"></i><b>8.1</b> Prepare the matrix</a></li>
+<li class="chapter" data-level="8.2" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#examples-2"><i class="fa fa-check"></i><b>8.2</b> Read the shape and the colour</a></li>
+<li class="chapter" data-level="8.3" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#end"><i class="fa fa-check"></i><b>8.3</b> Rotate the glyphs</a></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html"><i class="fa fa-check"></i><b>9</b> geom_jjPointPie</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#introduction"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
-<li class="chapter" data-level="9.2" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#installation-1"><i class="fa fa-check"></i><b>9.2</b> Installation</a></li>
-<li class="chapter" data-level="9.3" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#prepare-data-1"><i class="fa fa-check"></i><b>9.3</b> Prepare data</a></li>
-<li class="chapter" data-level="9.4" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#examples-3"><i class="fa fa-check"></i><b>9.4</b> Examples</a></li>
-<li class="chapter" data-level="9.5" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#annotation"><i class="fa fa-check"></i><b>9.5</b> Annotation</a></li>
-<li class="chapter" data-level="9.6" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#add-percent-ratio"><i class="fa fa-check"></i><b>9.6</b> Add percent ratio</a></li>
-<li class="chapter" data-level="9.7" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#end-1"><i class="fa fa-check"></i><b>9.7</b> End</a></li>
+<li class="chapter" data-level="9.1" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#introduction"><i class="fa fa-check"></i><b>9.1</b> One row per slice</a></li>
+<li class="chapter" data-level="9.2" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#installation-1"><i class="fa fa-check"></i><b>9.2</b> Before you start</a></li>
+<li class="chapter" data-level="9.3" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#prepare-data-1"><i class="fa fa-check"></i><b>9.3</b> Prepare the data</a></li>
+<li class="chapter" data-level="9.4" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#examples-3"><i class="fa fa-check"></i><b>9.4</b> Size, rings and separated slices</a></li>
+<li class="chapter" data-level="9.5" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#annotation"><i class="fa fa-check"></i><b>9.5</b> Annotate a category</a></li>
+<li class="chapter" data-level="9.6" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#add-percent-ratio"><i class="fa fa-check"></i><b>9.6</b> Add percentages</a></li>
+<li class="chapter" data-level="9.7" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#end-1"><i class="fa fa-check"></i><b>9.7</b> Check the totals</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="geom_jjtile.html"><a href="geom_jjtile.html"><i class="fa fa-check"></i><b>10</b> geom_jjtile</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="geom_jjtile.html"><a href="geom_jjtile.html#rotated-squares"><i class="fa fa-check"></i><b>10.1</b> Rotated squares</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="geom_arch2.html"><a href="geom_arch2.html"><i class="fa fa-check"></i><b>11</b> geom_arch2</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="geom_arch2.html"><a href="geom_arch2.html#connect-positions-along-a-baseline"><i class="fa fa-check"></i><b>11.1</b> Connect positions along a baseline</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="geom_cross_axis.html"><a href="geom_cross_axis.html"><i class="fa fa-check"></i><b>12</b> geom_cross_axis</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="geom_cross_axis.html"><a href="geom_cross_axis.html#place-axes-at-a-reference-point"><i class="fa fa-check"></i><b>12.1</b> Place axes at a reference point</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="geom_markarrow.html"><a href="geom_markarrow.html"><i class="fa fa-check"></i><b>13</b> geom_markArrow</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="geom_markarrow.html"><a href="geom_markarrow.html#add-orientation-arrows"><i class="fa fa-check"></i><b>13.1</b> Add orientation arrows</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="grid-helpers.html"><a href="grid-helpers.html"><i class="fa fa-check"></i><b>14</b> Grid helpers</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="grid-helpers.html"><a href="grid-helpers.html#place-a-colour-key"><i class="fa fa-check"></i><b>14.1</b> Place a colour key</a></li>
+<li class="chapter" data-level="14.2" data-path="grid-helpers.html"><a href="grid-helpers.html#choose-tick-locations"><i class="fa fa-check"></i><b>14.2</b> Choose tick locations</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+<li><a href="https://github.com/junjunlab/jjPlot">Package on GitHub</a></li>
 
 </ul>
 
@@ -204,7 +230,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">The documentation of jjPlot package</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">jjPlot manual</a>
           </h1>
         </div>
 
@@ -213,204 +239,44 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 
             <section class="normal" id="section-">
 <div id="geom_jjviolin" class="section level1 hasAnchor" number="4">
-<h1><span class="header-section-number">Chapter 4</span> geom_jjviolin<a href="geom_jjviolin.html#geom_jjviolin" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>I also re-write the <strong>geom_violin</strong> based on my knowledge and I also add more parameters to control the graphs to be plot. The following shows the details.</p>
+<h1><span class="header-section-number">4</span> geom_jjviolin<a href="geom_jjviolin.html#geom_jjviolin" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="basic-plot-1" class="section level2 hasAnchor" number="4.1">
-<h2><span class="header-section-number">4.1</span> basic plot<a href="geom_jjviolin.html#basic-plot-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>we can show the difference between the <strong>geom_jjviolin</strong> and <strong>geom_violin</strong>:</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="geom_jjviolin.html#cb22-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span></span>
-<span id="cb22-2"><a href="geom_jjviolin.html#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb22-3"><a href="geom_jjviolin.html#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>()</span>
-<span id="cb22-4"><a href="geom_jjviolin.html#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-5"><a href="geom_jjviolin.html#cb22-5" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span></span>
-<span id="cb22-6"><a href="geom_jjviolin.html#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb22-7"><a href="geom_jjviolin.html#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="at">width =</span> <span class="fl">0.5</span>)</span>
-<span id="cb22-8"><a href="geom_jjviolin.html#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-9"><a href="geom_jjviolin.html#cb22-9" aria-hidden="true" tabindex="-1"></a>cowplot<span class="sc">::</span><span class="fu">plot_grid</span>(p1,p2,<span class="at">align =</span> <span class="st">&#39;hv&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/21.png" style="width:100.0%" /></p>
-<p>it seems that my violins are fatter than <strong>geom_violin’S</strong>?</p>
-<p>we can also retain head and tail:</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="geom_jjviolin.html#cb23-1" aria-hidden="true" tabindex="-1"></a>pt1 <span class="ot">&lt;-</span></span>
-<span id="cb23-2"><a href="geom_jjviolin.html#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb23-3"><a href="geom_jjviolin.html#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>(<span class="at">trim =</span> F)</span>
-<span id="cb23-4"><a href="geom_jjviolin.html#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="geom_jjviolin.html#cb23-5" aria-hidden="true" tabindex="-1"></a>pt2 <span class="ot">&lt;-</span></span>
-<span id="cb23-6"><a href="geom_jjviolin.html#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb23-7"><a href="geom_jjviolin.html#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb23-8"><a href="geom_jjviolin.html#cb23-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F)</span>
-<span id="cb23-9"><a href="geom_jjviolin.html#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-10"><a href="geom_jjviolin.html#cb23-10" aria-hidden="true" tabindex="-1"></a>cowplot<span class="sc">::</span><span class="fu">plot_grid</span>(pt1,pt2,<span class="at">align =</span> <span class="st">&#39;hv&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/22.png" style="width:100.0%" /></p>
-<p>you can change the width:</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="geom_jjviolin.html#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb24-2"><a href="geom_jjviolin.html#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb24-3"><a href="geom_jjviolin.html#cb24-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.2</span>)</span></code></pre></div>
-<p><img src="local_images/23.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">4.1</span> Estimate a density<a href="geom_jjviolin.html#basic-plot-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Each group has its own density estimate. At a given height, wider regions correspond to higher density within that group. The widest point is scaled to the requested width, so area does not encode sample size.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="geom_jjviolin.html#cb10-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Species, Petal.Length)) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb10-2"><a href="geom_jjviolin.html#cb10-2" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_jjviolin</span>(<span class="at">width =</span> <span class="fl">0.7</span>, <span class="at">fill =</span> <span class="st">&quot;#41CEB4&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>)</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/violin-basic-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p><code>trim = TRUE</code> limits the estimate to the observed range. Set <code>trim = FALSE</code> to see the tails. The bandwidth controls smoothing, while <code>n</code> controls the number of evaluation points. Groups with fewer than two finite values are skipped.</p>
 </div>
 <div id="split-violin" class="section level2 hasAnchor" number="4.2">
-<h2><span class="header-section-number">4.2</span> split violin<a href="geom_jjviolin.html#split-violin" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>I supply <strong>four types</strong> to show the boxplot including <strong>full</strong>, <strong>split</strong>, <strong>left</strong> and <strong>right</strong> which can make violin plot more flexible for you.</p>
-<p><strong>full type<code>(default mode)</code>:</strong></p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="geom_jjviolin.html#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb25-2"><a href="geom_jjviolin.html#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb25-3"><a href="geom_jjviolin.html#cb25-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb25-4"><a href="geom_jjviolin.html#cb25-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb25-5"><a href="geom_jjviolin.html#cb25-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;full&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/24.png" style="width:100.0%" /></p>
-<p><strong>left type:</strong></p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="geom_jjviolin.html#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb26-2"><a href="geom_jjviolin.html#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb26-3"><a href="geom_jjviolin.html#cb26-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb26-4"><a href="geom_jjviolin.html#cb26-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb26-5"><a href="geom_jjviolin.html#cb26-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;left&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/25.png" style="width:100.0%" /></p>
-<p>we can use <strong>shift</strong> to ajust the position:</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="geom_jjviolin.html#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb27-2"><a href="geom_jjviolin.html#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb27-3"><a href="geom_jjviolin.html#cb27-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb27-4"><a href="geom_jjviolin.html#cb27-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb27-5"><a href="geom_jjviolin.html#cb27-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;left&#39;</span>,</span>
-<span id="cb27-6"><a href="geom_jjviolin.html#cb27-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.05</span>)</span></code></pre></div>
-<p><img src="local_images/26.png" style="width:100.0%" /></p>
-<p><strong>right type:</strong></p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="geom_jjviolin.html#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb28-2"><a href="geom_jjviolin.html#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb28-3"><a href="geom_jjviolin.html#cb28-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb28-4"><a href="geom_jjviolin.html#cb28-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb28-5"><a href="geom_jjviolin.html#cb28-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;right&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/27.png" style="width:100.0%" /></p>
-<p>we can use <strong>shift</strong> to ajust the position:</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="geom_jjviolin.html#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb29-2"><a href="geom_jjviolin.html#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb29-3"><a href="geom_jjviolin.html#cb29-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb29-4"><a href="geom_jjviolin.html#cb29-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb29-5"><a href="geom_jjviolin.html#cb29-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;right&#39;</span>,</span>
-<span id="cb29-6"><a href="geom_jjviolin.html#cb29-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.05</span>)</span></code></pre></div>
-<p><img src="local_images/28.png" style="width:100.0%" /></p>
-<p><strong>split type:</strong></p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="geom_jjviolin.html#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb30-2"><a href="geom_jjviolin.html#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb30-3"><a href="geom_jjviolin.html#cb30-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb30-4"><a href="geom_jjviolin.html#cb30-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb30-5"><a href="geom_jjviolin.html#cb30-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;split&#39;</span>)</span></code></pre></div>
-<p><img src="local_images/29.png" style="width:100.0%" /></p>
-<p>use <strong>split</strong> to split them:</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="geom_jjviolin.html#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb31-2"><a href="geom_jjviolin.html#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb31-3"><a href="geom_jjviolin.html#cb31-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb31-4"><a href="geom_jjviolin.html#cb31-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb31-5"><a href="geom_jjviolin.html#cb31-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;split&#39;</span>,</span>
-<span id="cb31-6"><a href="geom_jjviolin.html#cb31-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.025</span>)</span></code></pre></div>
-<p><img src="local_images/30.png" style="width:100.0%" /></p>
-<p>combine with other geom layer:</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="geom_jjviolin.html#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb32-2"><a href="geom_jjviolin.html#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb32-3"><a href="geom_jjviolin.html#cb32-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb32-4"><a href="geom_jjviolin.html#cb32-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb32-5"><a href="geom_jjviolin.html#cb32-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;split&#39;</span>,</span>
-<span id="cb32-6"><a href="geom_jjviolin.html#cb32-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.025</span>) <span class="sc">+</span></span>
-<span id="cb32-7"><a href="geom_jjviolin.html#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb32-8"><a href="geom_jjviolin.html#cb32-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">width =</span> <span class="fl">0.1</span>,<span class="at">alpha =</span> <span class="fl">0.5</span>)</span></code></pre></div>
-<p><img src="local_images/31.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">4.2</span> Split a violin<a href="geom_jjviolin.html#split-violin" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="geom_jjviolin.html#cb11-1" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_jjviolin</span>(<span class="at">type =</span> <span class="st">&quot;split&quot;</span>, <span class="at">width =</span> <span class="fl">0.7</span>, <span class="at">shift =</span> <span class="fl">0.025</span>,</span>
+<span id="cb11-2"><a href="geom_jjviolin.html#cb11-2" tabindex="-1"></a>                  <span class="at">adjust =</span> <span class="fl">0.8</span>, <span class="at">n =</span> <span class="dv">256</span>, <span class="at">fill =</span> <span class="st">&quot;#FC8371&quot;</span>) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="geom_jjviolin.html#cb11-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>)</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/violin-split-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 </div>
 <div id="multiple-groups" class="section level2 hasAnchor" number="4.3">
-<h2><span class="header-section-number">4.3</span> multiple groups<a href="geom_jjviolin.html#multiple-groups" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>here we show geom_jjviolin works with multiple groups:</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="geom_jjviolin.html#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb33-2"><a href="geom_jjviolin.html#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb33-3"><a href="geom_jjviolin.html#cb33-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.25</span>,</span>
-<span id="cb33-4"><a href="geom_jjviolin.html#cb33-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb33-5"><a href="geom_jjviolin.html#cb33-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>))</span></code></pre></div>
-<p><img src="local_images/32.png" style="width:100.0%" /></p>
-<p>draw left:</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="geom_jjviolin.html#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb34-2"><a href="geom_jjviolin.html#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb34-3"><a href="geom_jjviolin.html#cb34-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.25</span>,</span>
-<span id="cb34-4"><a href="geom_jjviolin.html#cb34-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb34-5"><a href="geom_jjviolin.html#cb34-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>),</span>
-<span id="cb34-6"><a href="geom_jjviolin.html#cb34-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;left&quot;</span>)</span></code></pre></div>
-<p><img src="local_images/33.png" style="width:100.0%" /></p>
-<p>draw right:</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="geom_jjviolin.html#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb35-2"><a href="geom_jjviolin.html#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb35-3"><a href="geom_jjviolin.html#cb35-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.25</span>,</span>
-<span id="cb35-4"><a href="geom_jjviolin.html#cb35-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb35-5"><a href="geom_jjviolin.html#cb35-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>),</span>
-<span id="cb35-6"><a href="geom_jjviolin.html#cb35-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;right&quot;</span>)</span></code></pre></div>
-<p><img src="local_images/34.png" style="width:100.0%" /></p>
-<p>draw split:</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="geom_jjviolin.html#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb36-2"><a href="geom_jjviolin.html#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb36-3"><a href="geom_jjviolin.html#cb36-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb36-4"><a href="geom_jjviolin.html#cb36-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb36-5"><a href="geom_jjviolin.html#cb36-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>),</span>
-<span id="cb36-6"><a href="geom_jjviolin.html#cb36-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;split&quot;</span>,</span>
-<span id="cb36-7"><a href="geom_jjviolin.html#cb36-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.03</span>)</span></code></pre></div>
-<p><img src="local_images/35.png" style="width:100.0%" /></p>
-<p>combine with other geom layer:</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="geom_jjviolin.html#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb37-2"><a href="geom_jjviolin.html#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb37-3"><a href="geom_jjviolin.html#cb37-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb37-4"><a href="geom_jjviolin.html#cb37-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb37-5"><a href="geom_jjviolin.html#cb37-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>),</span>
-<span id="cb37-6"><a href="geom_jjviolin.html#cb37-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&quot;split&quot;</span>,</span>
-<span id="cb37-7"><a href="geom_jjviolin.html#cb37-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.03</span>,</span>
-<span id="cb37-8"><a href="geom_jjviolin.html#cb37-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">key_glyph =</span> draw_key_violinSplit) <span class="sc">+</span></span>
-<span id="cb37-9"><a href="geom_jjviolin.html#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp),</span>
-<span id="cb37-10"><a href="geom_jjviolin.html#cb37-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">width =</span> <span class="fl">0.2</span>,</span>
-<span id="cb37-11"><a href="geom_jjviolin.html#cb37-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">alpha =</span> <span class="fl">0.5</span>,</span>
-<span id="cb37-12"><a href="geom_jjviolin.html#cb37-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="dv">1</span>))</span></code></pre></div>
-<p><img src="local_images/36.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">4.3</span> Multiple groups<a href="geom_jjviolin.html#multiple-groups" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="geom_jjviolin.html#cb12-1" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth, <span class="fu">aes</span>(<span class="fu">factor</span>(dose), len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="geom_jjviolin.html#cb12-2" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="at">width =</span> <span class="fl">0.35</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.8</span>)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="geom_jjviolin.html#cb12-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Dose&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Tooth length&quot;</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/violin-dodge-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 </div>
 <div id="mached-legend-1" class="section level2 hasAnchor" number="4.4">
-<h2><span class="header-section-number">4.4</span> mached legend<a href="geom_jjviolin.html#mached-legend-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>you can add mached legend to split violin plot:</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="geom_jjviolin.html#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb38-2"><a href="geom_jjviolin.html#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb38-3"><a href="geom_jjviolin.html#cb38-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb38-4"><a href="geom_jjviolin.html#cb38-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb38-5"><a href="geom_jjviolin.html#cb38-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;left&#39;</span>,</span>
-<span id="cb38-6"><a href="geom_jjviolin.html#cb38-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">key_glyph =</span> draw_key_violinLeft)</span></code></pre></div>
-<p><img src="local_images/37.png" style="width:100.0%" /></p>
-<p>right legend:</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="geom_jjviolin.html#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb39-2"><a href="geom_jjviolin.html#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb39-3"><a href="geom_jjviolin.html#cb39-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb39-4"><a href="geom_jjviolin.html#cb39-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb39-5"><a href="geom_jjviolin.html#cb39-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;right&#39;</span>,</span>
-<span id="cb39-6"><a href="geom_jjviolin.html#cb39-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">key_glyph =</span> draw_key_violinRight)</span></code></pre></div>
-<p><img src="local_images/38.png" style="width:100.0%" /></p>
-<p>split legend:</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="geom_jjviolin.html#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mtcars,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl),<span class="at">y =</span> mpg)) <span class="sc">+</span></span>
-<span id="cb40-2"><a href="geom_jjviolin.html#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">factor</span>(cyl)),</span>
-<span id="cb40-3"><a href="geom_jjviolin.html#cb40-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.5</span>,</span>
-<span id="cb40-4"><a href="geom_jjviolin.html#cb40-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb40-5"><a href="geom_jjviolin.html#cb40-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">&#39;split&#39;</span>,</span>
-<span id="cb40-6"><a href="geom_jjviolin.html#cb40-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">shift =</span> <span class="fl">0.025</span>,</span>
-<span id="cb40-7"><a href="geom_jjviolin.html#cb40-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">key_glyph =</span> draw_key_violinSplit)</span></code></pre></div>
-<p><img src="local_images/39.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">4.4</span> Match the legend<a href="geom_jjviolin.html#mached-legend-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Choose <code>draw_key_violinFull</code>, <code>draw_key_violinLeft</code>, <code>draw_key_violinRight</code> or <code>draw_key_violinSplit</code> as the layer’s <code>key_glyph</code>.</p>
 </div>
 <div id="mapping-with-type-1" class="section level2 hasAnchor" number="4.5">
-<h2><span class="header-section-number">4.5</span> mapping with type<a href="geom_jjviolin.html#mapping-with-type-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>you can also define the <strong>type</strong> args as a mapping variable to draw different directions graphs <strong>especially for two sub-groups within group</strong>.</p>
-<p>mapping with type:</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="geom_jjviolin.html#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add type</span></span>
-<span id="cb41-2"><a href="geom_jjviolin.html#cb41-2" aria-hidden="true" tabindex="-1"></a>ToothGrowth<span class="sc">$</span>type <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(ToothGrowth<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">&quot;OJ&quot;</span>,<span class="st">&quot;left&quot;</span>,<span class="st">&quot;right&quot;</span>)</span>
-<span id="cb41-3"><a href="geom_jjviolin.html#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="geom_jjviolin.html#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb41-5"><a href="geom_jjviolin.html#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp,</span>
-<span id="cb41-6"><a href="geom_jjviolin.html#cb41-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">type =</span> type),</span>
-<span id="cb41-7"><a href="geom_jjviolin.html#cb41-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb41-8"><a href="geom_jjviolin.html#cb41-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F)</span></code></pre></div>
-<p><img src="local_images/40.png" style="width:100.0%" /></p>
-<p>ajust group space:</p>
-<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="geom_jjviolin.html#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth,<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose),<span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb42-2"><a href="geom_jjviolin.html#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="fu">aes</span>(<span class="at">fill =</span> supp,</span>
-<span id="cb42-3"><a href="geom_jjviolin.html#cb42-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">type =</span> type),</span>
-<span id="cb42-4"><a href="geom_jjviolin.html#cb42-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb42-5"><a href="geom_jjviolin.html#cb42-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">trim =</span> F,</span>
-<span id="cb42-6"><a href="geom_jjviolin.html#cb42-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.1</span>))</span></code></pre></div>
-<p><img src="local_images/41.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">4.5</span> Different data on each side<a href="geom_jjviolin.html#mapping-with-type-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Set <code>type</code> inside <code>aes()</code> for a comparison between supplements. A fixed <code>type = "split"</code> shows the same distribution twice.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="geom_jjviolin.html#cb13-1" tabindex="-1"></a>teeth <span class="ot">&lt;-</span> <span class="fu">transform</span>(ToothGrowth, <span class="at">side =</span> <span class="fu">ifelse</span>(supp <span class="sc">==</span> <span class="st">&quot;OJ&quot;</span>, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;right&quot;</span>))</span>
+<span id="cb13-2"><a href="geom_jjviolin.html#cb13-2" tabindex="-1"></a><span class="fu">ggplot</span>(teeth, <span class="fu">aes</span>(<span class="fu">factor</span>(dose), len, <span class="at">fill =</span> supp, <span class="at">type =</span> side)) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="geom_jjviolin.html#cb13-3" tabindex="-1"></a>  <span class="fu">geom_jjviolin</span>(<span class="at">width =</span> <span class="fl">0.75</span>, <span class="at">shift =</span> <span class="fl">0.006</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>,</span>
+<span id="cb13-4"><a href="geom_jjviolin.html#cb13-4" tabindex="-1"></a>                <span class="at">key_glyph =</span> draw_key_violinFull) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="geom_jjviolin.html#cb13-5" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">OJ =</span> <span class="st">&quot;#FF8170&quot;</span>, <span class="at">VC =</span> <span class="st">&quot;#41CEB4&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="geom_jjviolin.html#cb13-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Dose&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Tooth length&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Supplement&quot;</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="geom_jjviolin.html#cb13-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/violin-compare-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 
 </div>
 </div>
@@ -434,42 +300,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-"sharing": {
-"github": false,
-"facebook": true,
-"twitter": true,
-"linkedin": false,
-"weibo": false,
-"instapaper": false,
-"vk": false,
-"whatsapp": false,
-"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-},
-"fontsettings": {
-"theme": "white",
-"family": "sans",
-"size": 2
-},
-"edit": {
-"link": "https://github.com/rstudio/bookdown-demo/edit/master/03-geom_jjviolin.Rmd",
-"text": "Edit"
-},
-"history": {
-"link": null,
-"text": null
-},
-"view": {
-"link": null,
-"text": null
-},
-"download": ["bookdown-jjPlot.pdf", "bookdown-jjPlot.epub"],
-"search": {
-"engine": "fuse",
-"options": null
-},
-"toc": {
-"collapse": "subsection"
-}
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/junjunlab/jjPlot-manual/edit/main/source/03-geom_jjviolin.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
 });
 });
 </script>

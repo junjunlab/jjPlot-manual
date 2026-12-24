@@ -1,0 +1,36 @@
+# geom_jjviomap
+
+## Prepare the matrix {#load-test-data}
+
+Each cell needs multiple observations. Supply the raw measurement as `val`. The bundled `exp.long` data contains 71,226 observations across 27 genes and nine groups. This example uses a subset to keep the labels readable.
+
+```{r map-data}
+data("exp.long", package = "jjPlot")
+d <- subset(exp.long, gene %in% levels(gene)[1:8] & id %in% levels(id)[1:5])
+d$median_exp <- with(d, ave(exp, gene, id, FUN = median))
+head(d, 3)
+```
+
+## Read the shape and the colour {#examples-2}
+
+The density is scaled separately within each cell. Colour encodes its median on one shared scale. To compare absolute vertical ranges, use faceted [violins](geom_jjviolin.html) with fixed axes.
+
+```{r map-median, fig.height=4.6}
+p <- ggplot(d, aes(gene, id)) +
+  scale_fill_gradient(low = "#A0E4D8", high = "#143B69", name = "Median") +
+  coord_fixed() + labs(x = NULL, y = "Group") + theme_minimal() +
+  theme(panel.grid = element_blank(),
+        axis.text.x = element_text(angle = 40, hjust = 1))
+p + geom_jjviomap(aes(val = exp, fill = median_exp), width = 0.9,
+                  linewidth = 0.25, n = 128)
+```
+
+## Rotate the glyphs {#end}
+
+```{r map-rotated, fig.height=4.6}
+p + geom_jjtile(fill = NA, colour = "grey85", linewidth = 0.3) +
+  geom_jjviomap(aes(val = exp, fill = median_exp), angle = 45,
+                 width = 0.8, linewidth = 0.25, n = 128)
+```
+
+For continuous coordinates, set `group = interaction(x, y)` inside `aes()` to identify cells. A cell with fewer than two finite measurements is skipped.

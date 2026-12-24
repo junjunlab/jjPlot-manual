@@ -1,0 +1,40 @@
+# Getting started {#intro}
+
+## Installation {#installation}
+
+```{r install, eval=FALSE}
+install.packages("remotes")
+remotes::install_github("junjunlab/jjPlot")
+```
+
+Restart R after upgrading a loaded package. Check which version the session found.
+
+```{r version}
+library(jjPlot)
+packageVersion("jjPlot")
+```
+
+## Combine layers {#example}
+
+Draw the density first, then place the boxplot in the gap. The violin width is in x-axis units. The `shift` of each half is a fraction of the panel width.
+
+```{r first-plot}
+ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+  geom_jjviolin(type = "split", width = 0.78, shift = 0.023, colour = NA) +
+  geom_jjboxplot(width = 0.10, fill = "white", colour = "#102541",
+                 linewidth = 0.45) +
+  scale_fill_manual(values = c("#22B7A4", "#F4796B", "#F4B64D")) +
+  labs(x = NULL, y = "Sepal length (cm)") +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
+```
+
+## Moving from 0.0.3
+
+- Load packages such as `dplyr` and `purrr` explicitly if your scripts use them. Loading jjPlot still attaches ggplot2 and provides `%>%`.
+- Use `linewidth` for outlines. A legacy `size` argument may trigger a deprecation warning. Point sizes still use `outlier.size`.
+- Check the widths of older violins and boxes. The same width now occupies the same number of x-axis units as groups are added.
+- Single-observation density groups and zero-total pies are skipped with a warning. Inspect the grouping before filtering those observations.
+- Use `shift` in `geom_jjpie2()` to move the marker horizontally. Use `width` to resize it.
+
+The layers `stat_jjboxplot()`, `stat_jjviolin()`, `stat_jjviomap()`, `stat_jjpie()` and `stat_jjPointPie()` expose the corresponding statistics. Use `ggplot2::layer_data()` to inspect the computed values.

@@ -1,0 +1,47 @@
+# geom_jjboxplot
+
+## Reading the whiskers {#basic-plot}
+
+The hinges are the 25th and 75th percentiles. Each whisker reaches the most extreme observation within 1.5 interquartile ranges of its hinge. The two values above 10 in the example are both outliers.
+
+```{r box-stat}
+d <- data.frame(group = "A", value = c(1:10, 100, 200))
+p <- ggplot(d, aes(group, value)) + geom_jjboxplot()
+layer_data(p)[c("lower", "middle", "upper", "ymax", "outlier_data")]
+```
+
+```{r box-basic}
+base <- ggplot(ToothGrowth, aes(factor(dose), len)) +
+  labs(x = "Dose", y = "Tooth length") + theme_minimal(base_size = 12)
+base + geom_jjboxplot(width = 0.52, fill = "#73DCCA", linewidth = 0.5,
+                      outlier.colour = "#D84E43", outlier.size = 3)
+```
+
+`outlier.color` is an alias for `outlier.colour`. Use `outlier.show = FALSE` to hide the markers. Outliers then stop extending the axis range for this layer.
+
+## Split one distribution {#split-boxplot}
+
+`type = "split"` repeats one summary on both sides of a gap. Adjust the gap with `split.shift` and the entire box position with `shift`, both in panel units.
+
+```{r box-split}
+base + geom_jjboxplot(type = "split", split.shift = 0.025,
+                      width = 0.55, fill = "#FDCA68", iqrLty = 2)
+```
+
+## Match the legend {#mached-legend}
+
+Set `key_glyph` to `draw_key_boxFull`, `draw_key_boxLeft`, `draw_key_boxRight` or `draw_key_boxSplit` to choose a legend shape.
+
+## Compare two groups {#mapping-with-type}
+
+To put a different summary on each side, map `type` and `fill` to the corresponding groups. Use `position_dodge(width = 0.8)` with full boxes if a side-by-side view is preferable.
+
+```{r box-halves}
+teeth <- transform(ToothGrowth, side = ifelse(supp == "OJ", "left", "right"))
+ggplot(teeth, aes(factor(dose), len, fill = supp, type = side)) +
+  geom_jjboxplot(width = 0.72, linewidth = 0.45,
+                 key_glyph = draw_key_boxFull) +
+  scale_fill_manual(values = c(OJ = "#FF8170", VC = "#41CEB4")) +
+  labs(x = "Dose", y = "Tooth length", fill = "Supplement") +
+  theme_minimal()
+```

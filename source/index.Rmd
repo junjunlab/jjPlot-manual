@@ -1,0 +1,51 @@
+---
+title: "jjPlot manual"
+author: "Junjun Lao"
+lang: en
+site: bookdown::bookdown_site
+output: bookdown::gitbook
+github-repo: junjunlab/jjPlot-manual
+description: "Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code."
+---
+
+```{r setup, include=FALSE}
+library(jjPlot)
+stopifnot(packageVersion("jjPlot") >= "0.0.4")
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 3.6, dpi = 150, fig.align = "center",
+  out.width = "100%", message = FALSE, error = FALSE, comment = "#>")
+```
+
+# Choose a layer {#about-lao-junjun}
+
+<img src="jjplot-logo.svg" class="hex" alt="jjPlot hex sticker">
+
+**jjPlot 0.0.4** adds 11 layers to ggplot2. Start with the question you want the figure to answer. Each chapter includes code you can run after `library(jjPlot)`.
+
+[Installation and changes](intro.html) · [Package source](https://github.com/junjunlab/jjPlot) · [Junjun Lao](https://github.com/junjunlab)
+
+<div style="clear:both"></div>
+
+```{r overview, echo=FALSE, fig.height=3.3, fig.alt="Split violins with a boxplot for each of three iris species."}
+ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+  geom_jjviolin(type = "split", width = 0.78, shift = 0.023, colour = NA) +
+  geom_jjboxplot(width = 0.10, fill = "white", colour = "#102541", linewidth = 0.45) +
+  scale_fill_manual(values = c("#22B7A4", "#F4796B", "#F4B64D")) +
+  labs(x = NULL, y = "Sepal length (cm)") +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
+```
+
+| What do you want to show? | Layer |
+|:---|:---|
+| Median, quartiles and outliers | [geom_jjboxplot](geom_jjboxplot.html) |
+| Shape of a distribution | [geom_jjviolin](geom_jjviolin.html) |
+| Distributions across a matrix | [geom_jjviomap](geom_jjviomap.html) |
+| A single proportion at each location | [geom_jjpie](geom_jjpie.html) or [geom_jjpie2](geom_jjpie2.html) |
+| Several shares of one total | [geom_jjPointPie](geom_jjpointpie.html) |
+| Two measurements in each cell | [geom_jjtriangle](geom_jjtriangle.html) |
+| Rotated tiles | [geom_jjtile](geom_jjtile.html) |
+| Links along a baseline | [geom_arch2](geom_arch2.html) |
+| A reference origin or orientation | [geom_cross_axis](geom_cross_axis.html) or [geom_markArrow](geom_markarrow.html) |
+| Standalone axes and colour keys | [Grid helpers](grid-helpers.html) |
+
+The two **j** shapes in the hex sticker combine pie sectors, density curves and median markers. They represent three ways to read the same data through proportions, distributions and summaries.

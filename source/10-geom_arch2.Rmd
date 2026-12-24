@@ -1,0 +1,19 @@
+# geom_arch2
+
+## Connect positions along a baseline
+
+Each row draws an arch from `x` to `xend`. Both ends sit at `y`. The midpoint reaches `yend`, so a value below the baseline produces a downward arch.
+
+```{r arches}
+links <- data.frame(start = c(1, 2, 3, 5), stop = c(6, 4, 7, 8),
+                    peak = c(3, 1, -2, 1.8), weight = c(3, 1, 2, 2))
+ggplot(links, aes(start, 0, xend = stop, yend = peak)) +
+  geom_hline(yintercept = 0, colour = "grey80") +
+  geom_arch2(aes(colour = peak > 0, linewidth = weight),
+             ndivisions = 101, lineend = "round") +
+  scale_colour_manual(values = c("#ED705D", "#118677")) +
+  scale_x_continuous(breaks = 1:8) + labs(x = "Position", y = NULL) +
+  theme_minimal() + theme(legend.position = "none")
+```
+
+Use linear coordinates. For a directed link, supply `arrow = grid::arrow()` and set `arrow.fill` for closed arrowheads.

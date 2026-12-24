@@ -2,6 +2,7 @@ about-lao-junjun
 intro
 installation
 example
+moving-from-0.0.3
 geom_jjboxplot
 basic-plot
 split-boxplot
@@ -38,3 +39,14 @@ examples-3
 annotation
 add-percent-ratio
 end-1
+geom_jjtile
+rotated-squares
+geom_arch2
+connect-positions-along-a-baseline
+geom_cross_axis
+place-axes-at-a-reference-point
+geom_markarrow
+add-orientation-arrows
+grid-helpers
+place-a-colour-key
+choose-tick-locations

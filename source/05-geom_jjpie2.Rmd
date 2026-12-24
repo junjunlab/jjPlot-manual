@@ -1,0 +1,31 @@
+# geom_jjpie2
+
+## Select the marker size {#prepare-data}
+
+The diameter is `width / 10` of the shorter panel dimension. This is useful when a continuous coordinate system has arbitrary units. Each row can carry its own `angle` in degrees.
+
+```{r pie2-basic}
+d <- expand.grid(site = LETTERS[1:5], period = c("April", "May", "June"))
+d$rate <- seq(0.1, 1, length.out = nrow(d))
+p <- ggplot(d, aes(site, period, piefill = rate)) + theme_minimal()
+p + geom_jjpie2(width = 1.85, angle = 90, fill = "#19A889",
+                circle.color = "#344B5E", colour = "#344B5E")
+```
+
+## Compare two quantities {#examples}
+
+Set `pie.theta = 180` and rotate the second layer by 180 degrees. Both halves share the same colour scale. Turn off the background circles so the second layer leaves the first visible.
+
+```{r pie2-halves}
+d$other <- rev(d$rate)
+ggplot(d, aes(site, period, piefill = rate)) +
+  geom_jjpie2(aes(fill = other), pie.theta = 180, angle = 180,
+              width = 2.2, add.circle = FALSE) +
+  geom_jjpie2(aes(fill = rate), pie.theta = 180, angle = 0,
+              width = 2.2, add.circle = FALSE) +
+  scale_fill_gradient(low = "#FFE2AA", high = "#B63446", limits = c(0, 1)) +
+  labs(title = "Left half: reference     Right half: observed", fill = "Rate") +
+  theme_minimal()
+```
+
+Use `shift = 0.01` to move all markers to the right by one percent of the panel width. This offset also moves any background rectangles and circles.

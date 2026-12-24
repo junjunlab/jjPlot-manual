@@ -1,0 +1,46 @@
+# geom_jjpie
+
+## Encode a proportion {#basic-usage}
+
+Supply one row per marker. The filled fraction is `abs(piefill) / value_max`, capped at one. In this correlation matrix, the sector shows magnitude and colour preserves the sign.
+
+```{r pie-correlation, fig.height=4.6}
+vars <- c("mpg", "disp", "hp", "wt", "qsec")
+cors <- as.data.frame(as.table(cor(mtcars[vars])))
+names(cors) <- c("row", "column", "r")
+p <- ggplot(cors, aes(column, row, piefill = r, fill = r)) +
+  scale_fill_gradient2(low = "#137E81", mid = "white", high = "#DF563F",
+                       limits = c(-1, 1)) +
+  coord_fixed() + labs(x = NULL, y = NULL) + theme_minimal()
+p + geom_jjpie(width = 0.82, linewidth = 0.25)
+```
+
+## Rectangular matrices {#asymmetric-matrix}
+
+The diameter follows the x-axis scale. A fixed aspect ratio keeps the cells square. Add a rectangle to mark each cell and use `circle.radius` to cut a hole in the middle. A radius of 1 is one fiftieth of the shorter panel dimension.
+
+```{r pie-rect, fig.height=3}
+p + geom_jjpie(data = subset(cors, row %in% c("mpg", "hp", "wt")),
+               width = 0.8, add.rect = TRUE, rect.col = "grey85",
+               circle.radius = 1, circle.color = "grey55")
+```
+
+## Expression example {#example-1}
+
+Use the bundled expression data to separate prevalence and intensity. Each sector represents the fraction of nonzero observations. Fill represents the mean over all observations in the cell.
+
+```{r pie-expression}
+data("exp.long", package = "jjPlot")
+d <- subset(exp.long, id %in% levels(id)[1:4] & gene %in% levels(gene)[1:7])
+d$detected <- as.numeric(d$exp > 0)
+cell <- aggregate(cbind(exp, detected) ~ id + gene, d, mean)
+ggplot(cell, aes(gene, id, piefill = detected, fill = exp)) +
+  geom_jjpie(width = 0.85, circle.color = "grey70") +
+  scale_fill_gradient(low = "#BEF3E8", high = "#075B70", name = "Mean") +
+  coord_fixed() + labs(x = NULL, y = "Group") + theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+```
+
+## Choosing the scale {#limitations}
+
+Use `value_max = 100` for percentages and the default of 1 for fractions. A fixed `pie.theta` overrides the fraction in degrees. For a diameter relative to the panel, see [geom_jjpie2](geom_jjpie2.html).

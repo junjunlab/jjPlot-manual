@@ -1,0 +1,17 @@
+# geom_markArrow {#geom_markarrow}
+
+## Add orientation arrows
+
+Place two labelled arrows in a corner. Choose `left_b`, `left_u`, `right_b` or `right_u`. The first label belongs to the horizontal arrow.
+
+```{r orientation, fig.height=4.2}
+ggplot(iris, aes(Sepal.Length, Petal.Length)) +
+  geom_point(aes(colour = Species), alpha = 0.75, size = 2.5) +
+  geom_markArrow(corner.pos = "right_b", label = c("Sepal", "Petal"),
+                 rel.pos = 0.12, rel.len = 0.23, label.shift = c(0.045, 0.04),
+                 colour = "#102541", label.size = 3.5) +
+  scale_colour_manual(values = c("#159580", "#F07461", "#E8A429")) +
+  theme_void() + theme(legend.position = "top")
+```
+
+`rel.pos` and `rel.len` are fractions of the panel dimensions. Right corners point left and upper corners point down. For axes with numeric ticks, use [geom_cross_axis](geom_cross_axis.html).

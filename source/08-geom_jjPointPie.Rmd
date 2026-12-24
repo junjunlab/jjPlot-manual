@@ -1,0 +1,59 @@
+# geom_jjPointPie
+
+## One row per slice {#introduction}
+
+Each pie represents one total. Map `group` to a pie identifier, `pievar` to the weight of a slice and `fill` to its category. Leaving out `group` can split the data by colour and produce overlapping full circles.
+
+## Before you start {#installation-1}
+
+Run `library(jjPlot)` after [installation](intro.html#installation). All the examples below use the same data.
+
+## Prepare the data {#prepare-data-1}
+
+```{r pointpie-data}
+d <- expand.grid(part = c("A", "B", "C"), site = LETTERS[1:4],
+                 visit = c("Early", "Late"))
+d$pie <- interaction(d$site, d$visit)
+set.seed(42)
+d$count <- sample(2:20, nrow(d), replace = TRUE)
+d$total <- ave(d$count, d$pie, FUN = sum)
+d$diameter <- 2.8 * sqrt(d$total / max(d$total))
+p <- ggplot(d, aes(site, visit, group = pie, pievar = count, fill = part)) +
+  scale_fill_manual(values = c(A = "#16A58D", B = "#FB796A", C = "#FFC65C")) +
+  labs(x = "Site", y = NULL, fill = "Category") + theme_minimal()
+```
+
+## Size, rings and separated slices {#examples-3}
+
+Diameter is measured in tenths of the shorter panel dimension. Taking the square root of a total makes pie area proportional to that total.
+
+```{r pointpie-size}
+p + geom_jjPointPie(aes(width = diameter), colour = "white", linewidth = 0.5)
+```
+
+```{r pointpie-ring}
+p + geom_jjPointPie(width = 2.8, colour = "white", add.circle = TRUE,
+                    circle.rev = TRUE, circle.radius = 0.05,
+                    circle.colour = "white")
+```
+
+## Annotate a category {#annotation}
+
+Map `filltype` to the original category and set `explode` to its name. `text.all = FALSE` limits labels to the selected category.
+
+```{r pointpie-explode}
+p + geom_jjPointPie(aes(filltype = part), width = 3.1, explode = "B",
+                    explode.dist = 0.08, add.text = TRUE, text.all = FALSE,
+                    text.dist = 0.33, text.size = 3, ratio.digit = 0)
+```
+
+## Add percentages {#add-percent-ratio}
+
+```{r pointpie-labels, fig.height=4}
+p + geom_jjPointPie(width = 3.4, colour = "white", add.text = TRUE,
+                    text.dist = 0.31, text.size = 2.7, ratio.digit = 0)
+```
+
+## Check the totals {#end-1}
+
+The layer normalizes absolute weights within each pie. A single positive slice fills the circle. A zero-weight slice has no area, and an all-zero pie is skipped with a warning. Use the same width and rotation for all rows in a pie.

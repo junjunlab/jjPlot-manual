@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 508" width="440" height="508" role="img" aria-labelledby="title desc">
+  <title id="title">jjPlot</title>
+  <desc id="desc">Two letter j forms made from pie sectors and density curves.</desc>
+  <path fill="#102541" stroke="#102541" stroke-width="12" stroke-linejoin="round" d="M220 8 433 131V377L220 500 7 377V131Z"/>
+  <path fill="none" stroke="#fff9ef" stroke-width="4" stroke-linejoin="round" d="M220 18 424 136V372L220 490 16 372V136Z"/>
+  <g id="jj-distributions" transform="translate(18 16) scale(.94)">
+    <!-- The two sectors complement one another, like two shares of one pie. -->
+    <path fill="#41d8be" d="M168 73a31 31 0 1 0 31 31h-31Z"/>
+    <path fill="#ffc85e" d="M176 65a31 31 0 0 1 31 31h-31Z"/>
+    <path fill="#ff796c" d="M277 73a31 31 0 1 1-31 31h31Z"/>
+    <path fill="#ffc85e" d="M269 65a31 31 0 0 0-31 31h31Z"/>
+    <!-- Each j pairs a straight axis with a density profile. -->
+    <path fill="#41d8be" d="M183 151V232C183 277 159 299 123 299C94 299 77 284 70 262L104 246C110 270 138 265 138 241C138 218 114 210 120 187C125 166 149 162 155 151Z"/>
+    <path fill="#ff796c" d="M262 151H289C294 176 348 178 348 211C348 239 315 240 306 261C294 289 272 299 245 299C220 299 199 286 191 262L225 246C231 270 262 265 262 240Z"/>
+    <path stroke="#102541" stroke-width="6" stroke-linecap="round" d="M166 171V228M279 171V228"/>
+    <g fill="#fff9ef">
+      <circle cx="166" cy="194" r="9"/>
+      <circle cx="279" cy="209" r="9"/>
+    </g>
+  </g>
+  <g transform="translate(45 80) scale(.79)">
+  <g id="wordmark" fill="none" stroke="#fff9ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+    <path d="M105 341V384Q105 401 89 401M145 341V384Q145 408 126 408"/>
+    <path d="M180 382V317H205C235 317 235 357 205 357H180M248 316V374Q248 382 255 382"/>
+    <circle cx="295" cy="361" r="22"/>
+    <path d="M344 323V368Q344 384 360 382M333 340H358"/>
+  </g>
+  <circle fill="#41d8be" cx="105" cy="316" r="10"/>
+  <circle fill="#ff796c" cx="145" cy="316" r="10"/>
+  </g>
+</svg>

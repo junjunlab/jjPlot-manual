@@ -1,0 +1,42 @@
+# geom_jjtriangle
+
+## Split a cell diagonally {#right-triangle}
+
+Each row is drawn independently, even with continuous coordinates. The corner names are `ul`, `ur`, `bl` and `br`. Pair opposite corners to compare two measurements with the same units.
+
+```{r tri-pair, fig.height=4}
+d <- expand.grid(sample = LETTERS[1:5], day = factor(1:4))
+d$before <- seq(0.1, 1, length.out = nrow(d))
+d$after <- rev(d$before)
+p <- ggplot(d, aes(sample, day)) +
+  scale_fill_gradient(low = "#DAF6EE", high = "#07546E", limits = c(0, 1)) +
+  labs(x = "Sample", y = "Day", fill = "Value") +
+  coord_fixed() + theme_minimal()
+p + geom_jjtriangle(aes(fill = before), type = "ul", colour = "white") +
+  geom_jjtriangle(aes(fill = after), type = "br", colour = "white") +
+  labs(title = "Upper left: before     Lower right: after")
+```
+
+## Centered triangles {#isosceles-triangle}
+
+Use `mu`, `mb`, `ml` or `mr` to connect one edge of a square to its center. `centri` spans the entire base and reaches the midpoint of the top edge.
+
+```{r tri-center}
+p + geom_jjtriangle(aes(fill = before), type = "centri", width = 0.8)
+```
+
+## Horizontal halves {#rect-graph}
+
+```{r tri-rect}
+p + geom_jjtriangle(aes(fill = before), rect = TRUE, type = "upper") +
+  geom_jjtriangle(aes(fill = after), rect = TRUE, type = "bottom")
+```
+
+## Four directions {#examples-1}
+
+```{r tri-quarters}
+p + geom_jjtriangle(aes(fill = before), type = "mu") +
+  geom_jjtriangle(aes(fill = after), type = "mb") +
+  geom_jjtriangle(type = "ml", fill = "#FFB763") +
+  geom_jjtriangle(type = "mr", fill = "#FB786A")
+```

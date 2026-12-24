@@ -1,0 +1,20 @@
+book_filename: "jjPlot"
+language:
+  ui:
+    chapter_name: ""
+delete_merged_file: true
+rmd_files:
+  - index.Rmd
+  - 01-intro.Rmd
+  - 02-geom_jjboxplot.Rmd
+  - 03-geom_jjviolin.Rmd
+  - 04-geom_jjpie.Rmd
+  - 05-geom_jjpie2.Rmd
+  - 06-geom_jjtriangle.Rmd
+  - 07-geom_jjviomap.Rmd
+  - 08-geom_jjPointPie.Rmd
+  - 09-geom_jjtile.Rmd
+  - 10-geom_arch2.Rmd
+  - 11-geom_cross_axis.Rmd
+  - 12-geom_markArrow.Rmd
+  - 13-grid.Rmd

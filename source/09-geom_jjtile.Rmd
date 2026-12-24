@@ -1,0 +1,16 @@
+# geom_jjtile
+
+## Rotated squares
+
+Map `angle` in degrees and `width` in data units. Use `coord_fixed()` so a square stays square. At 45 degrees the diagonal spans about 1.41 times the side, so a width under 0.7 fits a unit cell.
+
+```{r tiles}
+tiles <- expand.grid(x = 1:7, y = 1:4)
+tiles$score <- with(tiles, (x + y - 2) / 9)
+ggplot(tiles, aes(x, y, fill = score)) +
+  geom_jjtile(aes(angle = 45 * score), width = 0.68, colour = "#102541") +
+  scale_fill_gradient(low = "#B9F3E2", high = "#087A78") +
+  coord_fixed() + theme_minimal()
+```
+
+Leave `angle` at zero for a large unrotated matrix. The layer then draws all rectangles together.

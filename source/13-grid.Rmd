@@ -1,0 +1,28 @@
+# Grid helpers {#grid-helpers}
+
+## Place a colour key
+
+These helpers draw directly on a grid graphics device. A horizontal key defaults to bottom ticks. For a vertical key use `pos = "v"` and choose left or right ticks.
+
+```{r colour-key, fig.height=1.55}
+library(grid)
+grid.newpage()
+pushViewport(viewport(width = 0.82, height = 0.25))
+grid.colorkey(-3:3, color = c("#117F80", "#FFF9EF", "#F27462"))
+popViewport()
+```
+
+## Choose tick locations
+
+Use `grid.xaxis2()` and `grid.yaxis2()` inside a viewport. Tick positions use the viewport's native coordinates.
+
+```{r grid-axes, fig.height=2.6}
+grid.newpage()
+pushViewport(viewport(width = 0.78, height = 0.58,
+                      xscale = c(0, 10), yscale = c(0, 1)))
+grid.lines(unit(c(0, 4, 10), "native"), unit(c(0.1, 0.7, 0.9), "native"),
+           gp = gpar(col = "#117F80", lwd = 3))
+grid.xaxis2(at = c(0, 4, 10), labels = c("Start", "Middle", "End"))
+grid.yaxis2(at = c(0, 0.5, 1))
+popViewport()
+```

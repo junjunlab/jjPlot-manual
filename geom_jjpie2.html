@@ -1,29 +1,28 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en" xml:lang="en">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 6 geom_jjpie2 | The documentation of jjPlot package</title>
-  <meta name="description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
-  <meta name="generator" content="bookdown 0.28 and GitBook 2.6.7" />
+  <title>6 geom_jjpie2 | jjPlot manual</title>
+  <meta name="description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 6 geom_jjpie2 | The documentation of jjPlot package" />
+  <meta property="og:title" content="6 geom_jjpie2 | jjPlot manual" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
-  <meta name="github-repo" content="rstudio/bookdown-demo" />
+  <meta property="og:description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
+  <meta name="github-repo" content="junjunlab/jjPlot-manual" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 6 geom_jjpie2 | The documentation of jjPlot package" />
+  <meta name="twitter:title" content="6 geom_jjpie2 | jjPlot manual" />
   
-  <meta name="twitter:description" content="This is a detailed documentation of jjPlot package and more paramenters examples." />
+  <meta name="twitter:description" content="Illustrated examples for all 11 jjPlot layers, from split violins to pie markers, with runnable R code." />
   
 
 <meta name="author" content="Junjun Lao" />
 
 
-<meta name="date" content="2022-08-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -55,6 +54,7 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -92,7 +92,7 @@ code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
 code span.at { color: #7d9029; } /* Attribute */
 code span.bn { color: #40a070; } /* BaseN */
-code span.bu { } /* BuiltIn */
+code span.bu { color: #008000; } /* BuiltIn */
 code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
 code span.ch { color: #4070a0; } /* Char */
 code span.cn { color: #880000; } /* Constant */
@@ -105,7 +105,7 @@ code span.er { color: #ff0000; font-weight: bold; } /* Error */
 code span.ex { } /* Extension */
 code span.fl { color: #40a070; } /* Float */
 code span.fu { color: #06287e; } /* Function */
-code span.im { } /* Import */
+code span.im { color: #008000; font-weight: bold; } /* Import */
 code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
 code span.kw { color: #007020; font-weight: bold; } /* Keyword */
 code span.op { color: #666666; } /* Operator */
@@ -119,6 +119,10 @@ code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
 
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
 </head>
@@ -133,67 +137,89 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">jjPlot manual documentation</a></li>
+<li class="brand"><a href="./"><img src="jjplot-logo.svg" alt="" />jjPlot <small>0.0.4</small></a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> About Lao Junjun</a></li>
-<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> Introduction</a>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Choose a layer</a></li>
+<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> Getting started</a>
 <ul>
 <li class="chapter" data-level="2.1" data-path="intro.html"><a href="intro.html#installation"><i class="fa fa-check"></i><b>2.1</b> Installation</a></li>
-<li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#example"><i class="fa fa-check"></i><b>2.2</b> Example</a></li>
+<li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#example"><i class="fa fa-check"></i><b>2.2</b> Combine layers</a></li>
+<li class="chapter" data-level="2.3" data-path="intro.html"><a href="intro.html#moving-from-0.0.3"><i class="fa fa-check"></i><b>2.3</b> Moving from 0.0.3</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html"><i class="fa fa-check"></i><b>3</b> geom_jjboxplot</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#basic-plot"><i class="fa fa-check"></i><b>3.1</b> basic plot</a></li>
-<li class="chapter" data-level="3.2" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#split-boxplot"><i class="fa fa-check"></i><b>3.2</b> split boxplot</a></li>
-<li class="chapter" data-level="3.3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mached-legend"><i class="fa fa-check"></i><b>3.3</b> mached legend</a></li>
-<li class="chapter" data-level="3.4" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mapping-with-type"><i class="fa fa-check"></i><b>3.4</b> mapping with type</a></li>
+<li class="chapter" data-level="3.1" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#basic-plot"><i class="fa fa-check"></i><b>3.1</b> Reading the whiskers</a></li>
+<li class="chapter" data-level="3.2" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#split-boxplot"><i class="fa fa-check"></i><b>3.2</b> Split one distribution</a></li>
+<li class="chapter" data-level="3.3" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mached-legend"><i class="fa fa-check"></i><b>3.3</b> Match the legend</a></li>
+<li class="chapter" data-level="3.4" data-path="geom_jjboxplot.html"><a href="geom_jjboxplot.html#mapping-with-type"><i class="fa fa-check"></i><b>3.4</b> Compare two groups</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html"><i class="fa fa-check"></i><b>4</b> geom_jjviolin</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#basic-plot-1"><i class="fa fa-check"></i><b>4.1</b> basic plot</a></li>
-<li class="chapter" data-level="4.2" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#split-violin"><i class="fa fa-check"></i><b>4.2</b> split violin</a></li>
-<li class="chapter" data-level="4.3" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#multiple-groups"><i class="fa fa-check"></i><b>4.3</b> multiple groups</a></li>
-<li class="chapter" data-level="4.4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mached-legend-1"><i class="fa fa-check"></i><b>4.4</b> mached legend</a></li>
-<li class="chapter" data-level="4.5" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mapping-with-type-1"><i class="fa fa-check"></i><b>4.5</b> mapping with type</a></li>
+<li class="chapter" data-level="4.1" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#basic-plot-1"><i class="fa fa-check"></i><b>4.1</b> Estimate a density</a></li>
+<li class="chapter" data-level="4.2" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#split-violin"><i class="fa fa-check"></i><b>4.2</b> Split a violin</a></li>
+<li class="chapter" data-level="4.3" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#multiple-groups"><i class="fa fa-check"></i><b>4.3</b> Multiple groups</a></li>
+<li class="chapter" data-level="4.4" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mached-legend-1"><i class="fa fa-check"></i><b>4.4</b> Match the legend</a></li>
+<li class="chapter" data-level="4.5" data-path="geom_jjviolin.html"><a href="geom_jjviolin.html#mapping-with-type-1"><i class="fa fa-check"></i><b>4.5</b> Different data on each side</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="geom_jjpie.html"><a href="geom_jjpie.html"><i class="fa fa-check"></i><b>5</b> geom_jjpie</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="geom_jjpie.html"><a href="geom_jjpie.html#basic-usage"><i class="fa fa-check"></i><b>5.1</b> basic usage</a></li>
-<li class="chapter" data-level="5.2" data-path="geom_jjpie.html"><a href="geom_jjpie.html#asymmetric-matrix"><i class="fa fa-check"></i><b>5.2</b> asymmetric matrix</a></li>
-<li class="chapter" data-level="5.3" data-path="geom_jjpie.html"><a href="geom_jjpie.html#example-1"><i class="fa fa-check"></i><b>5.3</b> example</a></li>
-<li class="chapter" data-level="5.4" data-path="geom_jjpie.html"><a href="geom_jjpie.html#limitations"><i class="fa fa-check"></i><b>5.4</b> limitations</a></li>
+<li class="chapter" data-level="5.1" data-path="geom_jjpie.html"><a href="geom_jjpie.html#basic-usage"><i class="fa fa-check"></i><b>5.1</b> Encode a proportion</a></li>
+<li class="chapter" data-level="5.2" data-path="geom_jjpie.html"><a href="geom_jjpie.html#asymmetric-matrix"><i class="fa fa-check"></i><b>5.2</b> Rectangular matrices</a></li>
+<li class="chapter" data-level="5.3" data-path="geom_jjpie.html"><a href="geom_jjpie.html#example-1"><i class="fa fa-check"></i><b>5.3</b> Expression example</a></li>
+<li class="chapter" data-level="5.4" data-path="geom_jjpie.html"><a href="geom_jjpie.html#limitations"><i class="fa fa-check"></i><b>5.4</b> Choosing the scale</a></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html"><i class="fa fa-check"></i><b>6</b> geom_jjpie2</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#prepare-data"><i class="fa fa-check"></i><b>6.1</b> prepare data</a></li>
-<li class="chapter" data-level="6.2" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#examples"><i class="fa fa-check"></i><b>6.2</b> examples</a></li>
+<li class="chapter" data-level="6.1" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#prepare-data"><i class="fa fa-check"></i><b>6.1</b> Select the marker size</a></li>
+<li class="chapter" data-level="6.2" data-path="geom_jjpie2.html"><a href="geom_jjpie2.html#examples"><i class="fa fa-check"></i><b>6.2</b> Compare two quantities</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html"><i class="fa fa-check"></i><b>7</b> geom_jjtriangle</a>
 <ul>
-<li class="chapter" data-level="7.1" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#right-triangle"><i class="fa fa-check"></i><b>7.1</b> right triangle</a></li>
-<li class="chapter" data-level="7.2" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#isosceles-triangle"><i class="fa fa-check"></i><b>7.2</b> isosceles triangle</a></li>
-<li class="chapter" data-level="7.3" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#rect-graph"><i class="fa fa-check"></i><b>7.3</b> rect graph</a></li>
-<li class="chapter" data-level="7.4" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#examples-1"><i class="fa fa-check"></i><b>7.4</b> examples</a></li>
+<li class="chapter" data-level="7.1" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#right-triangle"><i class="fa fa-check"></i><b>7.1</b> Split a cell diagonally</a></li>
+<li class="chapter" data-level="7.2" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#isosceles-triangle"><i class="fa fa-check"></i><b>7.2</b> Centered triangles</a></li>
+<li class="chapter" data-level="7.3" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#rect-graph"><i class="fa fa-check"></i><b>7.3</b> Horizontal halves</a></li>
+<li class="chapter" data-level="7.4" data-path="geom_jjtriangle.html"><a href="geom_jjtriangle.html#examples-1"><i class="fa fa-check"></i><b>7.4</b> Four directions</a></li>
 </ul></li>
 <li class="chapter" data-level="8" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html"><i class="fa fa-check"></i><b>8</b> geom_jjviomap</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#load-test-data"><i class="fa fa-check"></i><b>8.1</b> load test data</a></li>
-<li class="chapter" data-level="8.2" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#examples-2"><i class="fa fa-check"></i><b>8.2</b> examples</a></li>
-<li class="chapter" data-level="8.3" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#end"><i class="fa fa-check"></i><b>8.3</b> end</a></li>
+<li class="chapter" data-level="8.1" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#load-test-data"><i class="fa fa-check"></i><b>8.1</b> Prepare the matrix</a></li>
+<li class="chapter" data-level="8.2" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#examples-2"><i class="fa fa-check"></i><b>8.2</b> Read the shape and the colour</a></li>
+<li class="chapter" data-level="8.3" data-path="geom_jjviomap.html"><a href="geom_jjviomap.html#end"><i class="fa fa-check"></i><b>8.3</b> Rotate the glyphs</a></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html"><i class="fa fa-check"></i><b>9</b> geom_jjPointPie</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#introduction"><i class="fa fa-check"></i><b>9.1</b> Introduction</a></li>
-<li class="chapter" data-level="9.2" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#installation-1"><i class="fa fa-check"></i><b>9.2</b> Installation</a></li>
-<li class="chapter" data-level="9.3" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#prepare-data-1"><i class="fa fa-check"></i><b>9.3</b> Prepare data</a></li>
-<li class="chapter" data-level="9.4" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#examples-3"><i class="fa fa-check"></i><b>9.4</b> Examples</a></li>
-<li class="chapter" data-level="9.5" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#annotation"><i class="fa fa-check"></i><b>9.5</b> Annotation</a></li>
-<li class="chapter" data-level="9.6" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#add-percent-ratio"><i class="fa fa-check"></i><b>9.6</b> Add percent ratio</a></li>
-<li class="chapter" data-level="9.7" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#end-1"><i class="fa fa-check"></i><b>9.7</b> End</a></li>
+<li class="chapter" data-level="9.1" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#introduction"><i class="fa fa-check"></i><b>9.1</b> One row per slice</a></li>
+<li class="chapter" data-level="9.2" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#installation-1"><i class="fa fa-check"></i><b>9.2</b> Before you start</a></li>
+<li class="chapter" data-level="9.3" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#prepare-data-1"><i class="fa fa-check"></i><b>9.3</b> Prepare the data</a></li>
+<li class="chapter" data-level="9.4" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#examples-3"><i class="fa fa-check"></i><b>9.4</b> Size, rings and separated slices</a></li>
+<li class="chapter" data-level="9.5" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#annotation"><i class="fa fa-check"></i><b>9.5</b> Annotate a category</a></li>
+<li class="chapter" data-level="9.6" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#add-percent-ratio"><i class="fa fa-check"></i><b>9.6</b> Add percentages</a></li>
+<li class="chapter" data-level="9.7" data-path="geom_jjpointpie.html"><a href="geom_jjpointpie.html#end-1"><i class="fa fa-check"></i><b>9.7</b> Check the totals</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="geom_jjtile.html"><a href="geom_jjtile.html"><i class="fa fa-check"></i><b>10</b> geom_jjtile</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="geom_jjtile.html"><a href="geom_jjtile.html#rotated-squares"><i class="fa fa-check"></i><b>10.1</b> Rotated squares</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="geom_arch2.html"><a href="geom_arch2.html"><i class="fa fa-check"></i><b>11</b> geom_arch2</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="geom_arch2.html"><a href="geom_arch2.html#connect-positions-along-a-baseline"><i class="fa fa-check"></i><b>11.1</b> Connect positions along a baseline</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="geom_cross_axis.html"><a href="geom_cross_axis.html"><i class="fa fa-check"></i><b>12</b> geom_cross_axis</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="geom_cross_axis.html"><a href="geom_cross_axis.html#place-axes-at-a-reference-point"><i class="fa fa-check"></i><b>12.1</b> Place axes at a reference point</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="geom_markarrow.html"><a href="geom_markarrow.html"><i class="fa fa-check"></i><b>13</b> geom_markArrow</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="geom_markarrow.html"><a href="geom_markarrow.html#add-orientation-arrows"><i class="fa fa-check"></i><b>13.1</b> Add orientation arrows</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="grid-helpers.html"><a href="grid-helpers.html"><i class="fa fa-check"></i><b>14</b> Grid helpers</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="grid-helpers.html"><a href="grid-helpers.html#place-a-colour-key"><i class="fa fa-check"></i><b>14.1</b> Place a colour key</a></li>
+<li class="chapter" data-level="14.2" data-path="grid-helpers.html"><a href="grid-helpers.html#choose-tick-locations"><i class="fa fa-check"></i><b>14.2</b> Choose tick locations</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+<li><a href="https://github.com/junjunlab/jjPlot">Package on GitHub</a></li>
 
 </ul>
 
@@ -204,7 +230,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">The documentation of jjPlot package</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">jjPlot manual</a>
           </h1>
         </div>
 
@@ -213,82 +239,31 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 
             <section class="normal" id="section-">
 <div id="geom_jjpie2" class="section level1 hasAnchor" number="6">
-<h1><span class="header-section-number">Chapter 6</span> geom_jjpie2<a href="geom_jjpie2.html#geom_jjpie2" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p><strong>geom_jjpie2</strong> almost is same as <strong>geom_jjpie</strong> . The <strong>geom_jjpie2</strong> can totate the pie graph and produce a right circle.</p>
-<p>the following we will illustrate how the <strong>geom_jjpie2</strong> works.</p>
+<h1><span class="header-section-number">6</span> geom_jjpie2<a href="geom_jjpie2.html#geom_jjpie2" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="prepare-data" class="section level2 hasAnchor" number="6.1">
-<h2><span class="header-section-number">6.1</span> prepare data<a href="geom_jjpie2.html#prepare-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="geom_jjpie2.html#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test</span></span>
-<span id="cb62-2"><a href="geom_jjpie2.html#cb62-2" aria-hidden="true" tabindex="-1"></a>cor_data <span class="ot">&lt;-</span> <span class="fu">cor</span>(mtcars) <span class="sc">%&gt;%</span></span>
-<span id="cb62-3"><a href="geom_jjpie2.html#cb62-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb62-4"><a href="geom_jjpie2.html#cb62-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">x =</span> <span class="fu">rownames</span>(.)) <span class="sc">%&gt;%</span></span>
-<span id="cb62-5"><a href="geom_jjpie2.html#cb62-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">melt</span>(.,<span class="at">id.vars =</span> <span class="st">&quot;x&quot;</span>)</span>
-<span id="cb62-6"><a href="geom_jjpie2.html#cb62-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-7"><a href="geom_jjpie2.html#cb62-7" aria-hidden="true" tabindex="-1"></a>cor_datax <span class="ot">&lt;-</span> cor_data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(variable <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&#39;mpg&#39;</span>,<span class="st">&#39;cyl&#39;</span>,<span class="st">&#39;disp&#39;</span>,<span class="st">&#39;hp&#39;</span>))</span>
-<span id="cb62-8"><a href="geom_jjpie2.html#cb62-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-9"><a href="geom_jjpie2.html#cb62-9" aria-hidden="true" tabindex="-1"></a><span class="co"># add some value</span></span>
-<span id="cb62-10"><a href="geom_jjpie2.html#cb62-10" aria-hidden="true" tabindex="-1"></a>cor_datax<span class="sc">$</span>value2 <span class="ot">&lt;-</span> <span class="fu">rev</span>(cor_datax<span class="sc">$</span>value)</span></code></pre></div>
+<h2><span class="header-section-number">6.1</span> Select the marker size<a href="geom_jjpie2.html#prepare-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The diameter is <code>width / 10</code> of the shorter panel dimension. This is useful when a continuous coordinate system has arbitrary units. Each row can carry its own <code>angle</code> in degrees.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="geom_jjpie2.html#cb17-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">site =</span> LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="at">period =</span> <span class="fu">c</span>(<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>))</span>
+<span id="cb17-2"><a href="geom_jjpie2.html#cb17-2" tabindex="-1"></a>d<span class="sc">$</span>rate <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(d))</span>
+<span id="cb17-3"><a href="geom_jjpie2.html#cb17-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(site, period, <span class="at">piefill =</span> rate)) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb17-4"><a href="geom_jjpie2.html#cb17-4" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_jjpie2</span>(<span class="at">width =</span> <span class="fl">1.85</span>, <span class="at">angle =</span> <span class="dv">90</span>, <span class="at">fill =</span> <span class="st">&quot;#19A889&quot;</span>,</span>
+<span id="cb17-5"><a href="geom_jjpie2.html#cb17-5" tabindex="-1"></a>                <span class="at">circle.color =</span> <span class="st">&quot;#344B5E&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#344B5E&quot;</span>)</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/pie2-basic-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 </div>
 <div id="examples" class="section level2 hasAnchor" number="6.2">
-<h2><span class="header-section-number">6.2</span> examples<a href="geom_jjpie2.html#examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>rotate with <strong>angle</strong> arg:</p>
-<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="geom_jjpie2.html#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggnewscale)</span>
-<span id="cb63-2"><a href="geom_jjpie2.html#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cor_datax,</span>
-<span id="cb63-3"><a href="geom_jjpie2.html#cb63-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> x,<span class="at">y =</span> variable)) <span class="sc">+</span></span>
-<span id="cb63-4"><a href="geom_jjpie2.html#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value,<span class="at">fill =</span> value),</span>
-<span id="cb63-5"><a href="geom_jjpie2.html#cb63-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb63-6"><a href="geom_jjpie2.html#cb63-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">90</span>,</span>
-<span id="cb63-7"><a href="geom_jjpie2.html#cb63-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb63-8"><a href="geom_jjpie2.html#cb63-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb63-9"><a href="geom_jjpie2.html#cb63-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;red&#39;</span>) <span class="sc">+</span></span>
-<span id="cb63-10"><a href="geom_jjpie2.html#cb63-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">new_scale_fill</span>() <span class="sc">+</span></span>
-<span id="cb63-11"><a href="geom_jjpie2.html#cb63-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value2,<span class="at">fill =</span> value2),</span>
-<span id="cb63-12"><a href="geom_jjpie2.html#cb63-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb63-13"><a href="geom_jjpie2.html#cb63-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">270</span>,</span>
-<span id="cb63-14"><a href="geom_jjpie2.html#cb63-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb63-15"><a href="geom_jjpie2.html#cb63-15" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb63-16"><a href="geom_jjpie2.html#cb63-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;blue&#39;</span>) <span class="sc">+</span></span>
-<span id="cb63-17"><a href="geom_jjpie2.html#cb63-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_fixed</span>()</span></code></pre></div>
-<p><img src="local_images/74.png" style="width:100.0%" /></p>
-<p>rotate to vertical position:</p>
-<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="geom_jjpie2.html#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cor_datax,</span>
-<span id="cb64-2"><a href="geom_jjpie2.html#cb64-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> x,<span class="at">y =</span> variable)) <span class="sc">+</span></span>
-<span id="cb64-3"><a href="geom_jjpie2.html#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value,<span class="at">fill =</span> value),</span>
-<span id="cb64-4"><a href="geom_jjpie2.html#cb64-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb64-5"><a href="geom_jjpie2.html#cb64-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">180</span>,</span>
-<span id="cb64-6"><a href="geom_jjpie2.html#cb64-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb64-7"><a href="geom_jjpie2.html#cb64-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb64-8"><a href="geom_jjpie2.html#cb64-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;red&#39;</span>) <span class="sc">+</span></span>
-<span id="cb64-9"><a href="geom_jjpie2.html#cb64-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">new_scale_fill</span>() <span class="sc">+</span></span>
-<span id="cb64-10"><a href="geom_jjpie2.html#cb64-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value2,<span class="at">fill =</span> value2),</span>
-<span id="cb64-11"><a href="geom_jjpie2.html#cb64-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb64-12"><a href="geom_jjpie2.html#cb64-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">360</span>,</span>
-<span id="cb64-13"><a href="geom_jjpie2.html#cb64-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb64-14"><a href="geom_jjpie2.html#cb64-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb64-15"><a href="geom_jjpie2.html#cb64-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;blue&#39;</span>) <span class="sc">+</span></span>
-<span id="cb64-16"><a href="geom_jjpie2.html#cb64-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_fixed</span>()</span></code></pre></div>
-<p><img src="local_images/75.png" style="width:100.0%" /></p>
-<p>make hollow circle:</p>
-<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="geom_jjpie2.html#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cor_datax,</span>
-<span id="cb65-2"><a href="geom_jjpie2.html#cb65-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> x,<span class="at">y =</span> variable)) <span class="sc">+</span></span>
-<span id="cb65-3"><a href="geom_jjpie2.html#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value,<span class="at">fill =</span> value),</span>
-<span id="cb65-4"><a href="geom_jjpie2.html#cb65-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb65-5"><a href="geom_jjpie2.html#cb65-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">90</span>,</span>
-<span id="cb65-6"><a href="geom_jjpie2.html#cb65-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb65-7"><a href="geom_jjpie2.html#cb65-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb65-8"><a href="geom_jjpie2.html#cb65-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;red&#39;</span>) <span class="sc">+</span></span>
-<span id="cb65-9"><a href="geom_jjpie2.html#cb65-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">new_scale_fill</span>() <span class="sc">+</span></span>
-<span id="cb65-10"><a href="geom_jjpie2.html#cb65-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">piefill =</span> value2,<span class="at">fill =</span> value2),</span>
-<span id="cb65-11"><a href="geom_jjpie2.html#cb65-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">pie.theta =</span> <span class="dv">180</span>,</span>
-<span id="cb65-12"><a href="geom_jjpie2.html#cb65-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">angle =</span> <span class="dv">270</span>,</span>
-<span id="cb65-13"><a href="geom_jjpie2.html#cb65-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">add.circle =</span> F,</span>
-<span id="cb65-14"><a href="geom_jjpie2.html#cb65-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">circle.radius =</span> <span class="dv">2</span>,</span>
-<span id="cb65-15"><a href="geom_jjpie2.html#cb65-15" aria-hidden="true" tabindex="-1"></a>              <span class="at">hollow.fill =</span> <span class="st">&#39;white&#39;</span>,</span>
-<span id="cb65-16"><a href="geom_jjpie2.html#cb65-16" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb65-17"><a href="geom_jjpie2.html#cb65-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&#39;grey80&#39;</span>,<span class="at">high =</span> <span class="st">&#39;blue&#39;</span>) <span class="sc">+</span></span>
-<span id="cb65-18"><a href="geom_jjpie2.html#cb65-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
-<span id="cb65-19"><a href="geom_jjpie2.html#cb65-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
-<p><img src="local_images/76.png" style="width:100.0%" /></p>
+<h2><span class="header-section-number">6.2</span> Compare two quantities<a href="geom_jjpie2.html#examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Set <code>pie.theta = 180</code> and rotate the second layer by 180 degrees. Both halves share the same colour scale. Turn off the background circles so the second layer leaves the first visible.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="geom_jjpie2.html#cb18-1" tabindex="-1"></a>d<span class="sc">$</span>other <span class="ot">&lt;-</span> <span class="fu">rev</span>(d<span class="sc">$</span>rate)</span>
+<span id="cb18-2"><a href="geom_jjpie2.html#cb18-2" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(site, period, <span class="at">piefill =</span> rate)) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="geom_jjpie2.html#cb18-3" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">fill =</span> other), <span class="at">pie.theta =</span> <span class="dv">180</span>, <span class="at">angle =</span> <span class="dv">180</span>,</span>
+<span id="cb18-4"><a href="geom_jjpie2.html#cb18-4" tabindex="-1"></a>              <span class="at">width =</span> <span class="fl">2.2</span>, <span class="at">add.circle =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb18-5"><a href="geom_jjpie2.html#cb18-5" tabindex="-1"></a>  <span class="fu">geom_jjpie2</span>(<span class="fu">aes</span>(<span class="at">fill =</span> rate), <span class="at">pie.theta =</span> <span class="dv">180</span>, <span class="at">angle =</span> <span class="dv">0</span>,</span>
+<span id="cb18-6"><a href="geom_jjpie2.html#cb18-6" tabindex="-1"></a>              <span class="at">width =</span> <span class="fl">2.2</span>, <span class="at">add.circle =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb18-7"><a href="geom_jjpie2.html#cb18-7" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">&quot;#FFE2AA&quot;</span>, <span class="at">high =</span> <span class="st">&quot;#B63446&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="geom_jjpie2.html#cb18-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Left half: reference     Right half: observed&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Rate&quot;</span>) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="geom_jjpie2.html#cb18-9" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="jjPlot_files/figure-html/pie2-halves-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p>Use <code>shift = 0.01</code> to move all markers to the right by one percent of the panel width. This offset also moves any background rectangles and circles.</p>
 
 </div>
 </div>
@@ -312,42 +287,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-"sharing": {
-"github": false,
-"facebook": true,
-"twitter": true,
-"linkedin": false,
-"weibo": false,
-"instapaper": false,
-"vk": false,
-"whatsapp": false,
-"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
-},
-"fontsettings": {
-"theme": "white",
-"family": "sans",
-"size": 2
-},
-"edit": {
-"link": "https://github.com/rstudio/bookdown-demo/edit/master/05-geom_jjpie2.Rmd",
-"text": "Edit"
-},
-"history": {
-"link": null,
-"text": null
-},
-"view": {
-"link": null,
-"text": null
-},
-"download": ["bookdown-jjPlot.pdf", "bookdown-jjPlot.epub"],
-"search": {
-"engine": "fuse",
-"options": null
-},
-"toc": {
-"collapse": "subsection"
-}
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/junjunlab/jjPlot-manual/edit/main/source/05-geom_jjpie2.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
 });
 });
 </script>

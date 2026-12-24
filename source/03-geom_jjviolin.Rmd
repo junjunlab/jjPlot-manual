@@ -1,0 +1,46 @@
+# geom_jjviolin
+
+## Estimate a density {#basic-plot-1}
+
+Each group has its own density estimate. At a given height, wider regions correspond to higher density within that group. The widest point is scaled to the requested width, so area does not encode sample size.
+
+```{r violin-basic}
+p <- ggplot(iris, aes(Species, Petal.Length)) + theme_minimal()
+p + geom_jjviolin(width = 0.7, fill = "#41CEB4", linewidth = 0.5)
+```
+
+`trim = TRUE` limits the estimate to the observed range. Set `trim = FALSE` to see the tails. The bandwidth controls smoothing, while `n` controls the number of evaluation points. Groups with fewer than two finite values are skipped.
+
+## Split a violin {#split-violin}
+
+```{r violin-split}
+p + geom_jjviolin(type = "split", width = 0.7, shift = 0.025,
+                  adjust = 0.8, n = 256, fill = "#FC8371") +
+  geom_boxplot(width = 0.1, outlier.shape = NA)
+```
+
+## Multiple groups {#multiple-groups}
+
+```{r violin-dodge}
+ggplot(ToothGrowth, aes(factor(dose), len, fill = supp)) +
+  geom_jjviolin(width = 0.35, position = position_dodge(width = 0.8)) +
+  labs(x = "Dose", y = "Tooth length") + theme_minimal()
+```
+
+## Match the legend {#mached-legend-1}
+
+Choose `draw_key_violinFull`, `draw_key_violinLeft`, `draw_key_violinRight` or `draw_key_violinSplit` as the layer's `key_glyph`.
+
+## Different data on each side {#mapping-with-type-1}
+
+Set `type` inside `aes()` for a comparison between supplements. A fixed `type = "split"` shows the same distribution twice.
+
+```{r violin-compare}
+teeth <- transform(ToothGrowth, side = ifelse(supp == "OJ", "left", "right"))
+ggplot(teeth, aes(factor(dose), len, fill = supp, type = side)) +
+  geom_jjviolin(width = 0.75, shift = 0.006, linewidth = 0.4,
+                key_glyph = draw_key_violinFull) +
+  scale_fill_manual(values = c(OJ = "#FF8170", VC = "#41CEB4")) +
+  labs(x = "Dose", y = "Tooth length", fill = "Supplement") +
+  theme_minimal()
+```
