@@ -5,7 +5,7 @@ bookdown::gitbook:
     toc:
       collapse: section
       before: |
-        <li class="brand"><a href="./"><img src="jjplot-logo.svg" alt="" />jjPlot <small>0.0.4</small></a></li>
+        <li class="brand"><a href="./"><img src="jjplot-logo.svg" alt="" width="40" height="46" style="width:40px;height:46px;object-fit:contain;flex:0 0 40px" />jjPlot <small>0.0.4</small></a></li>
       after: |
         <li><a href="https://github.com/junjunlab/jjPlot">Package on GitHub</a></li>
     edit: https://github.com/junjunlab/jjPlot-manual/edit/main/source/%s

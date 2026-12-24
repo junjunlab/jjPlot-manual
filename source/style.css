@@ -1,7 +1,7 @@
 .book .book-summary {background:#f6f9fb;border-right:1px solid #dce5eb}
 .book .book-summary ul.summary li.active>a,.book .book-body .page-wrapper .page-inner a {color:#08746d}
 .book .book-summary ul.summary li.brand a {font-size:21px;font-weight:700;color:#102541;display:flex;align-items:center;gap:12px;padding:17px}
-.brand img {width:46px}
+.book-summary .brand img {width:40px;height:46px;object-fit:contain;flex:0 0 40px}
 .brand small {font-size:12px;color:#08746d}
 .hex {float:right;width:132px;margin:0 0 12px 22px}
 .book .book-body .page-wrapper .page-inner {max-width:900px;padding:24px 32px 80px}
